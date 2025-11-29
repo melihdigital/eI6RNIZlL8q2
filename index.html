@@ -458,6 +458,8 @@
       border-radius: 20px;
       width: 90%;
       max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
       border: 1px solid rgba(0,0,0,.05);
       animation: fade-in .2s ease;
       position: relative;
@@ -1161,6 +1163,25 @@
         if (d.id !== id) d.classList.remove("show");
       });
       dropdown.classList.toggle("show");
+      if (dropdown.classList.contains("show")) {
+        adjustDropdownPosition(dropdown);
+      }
+    }
+
+    function adjustDropdownPosition(dropdown) {
+      dropdown.style.left = "";
+      dropdown.style.right = "";
+      requestAnimationFrame(() => {
+        const rect = dropdown.getBoundingClientRect();
+        if (rect.right > window.innerWidth) {
+          dropdown.style.right = "0";
+          dropdown.style.left = "auto";
+        }
+        if (rect.left < 0) {
+          dropdown.style.left = "0";
+          dropdown.style.right = "auto";
+        }
+      });
     }
 
     function toggleColorPicker() {
